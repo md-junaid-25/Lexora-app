@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #faf7f0;
+  }
+
+  html.dark {
+    background-color: #14162a;
+  }
+
+  body {
+    @apply font-body text-ink antialiased transition-colors duration-200 dark:text-paper;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+
+  /* Keyboard focus should always be visible, even though we style away
+     the default outline for mouse users via focus-visible below. */
+  :focus-visible {
+    outline: 2px solid theme('colors.teal');
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* A thin dotted rule reminiscent of a dictionary entry separator. */
+  .entry-rule {
+    background-image: linear-gradient(to right, theme('colors.slate') 33%, rgba(255, 255, 255, 0) 0%);
+    background-position: bottom;
+    background-size: 6px 1px;
+    background-repeat: repeat-x;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
